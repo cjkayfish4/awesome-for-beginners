@@ -14,7 +14,7 @@ _Please note that the list in this repository is intended for more substantial p
 
 ## Repository Requirements
 
-- **Reasonably Developed**: The repository must be reasonably established, along with having with a clear goal or function. New repositories with few commits and little content will likely be rejected.
+- **Reasonably Developed**: The repository must be reasonably established and have a clear goal or function. New repositories with few commits and little content will likely be rejected.
 - **Active Maintenance**: Ensure the contributed repository is actively maintained.
 - **Appropriate Labels**: Issues with appropriate beginner-friend labels must exist. Confirm with the owner around a label's meaning if it's not obviously beginner-friendly (usually `good-first-issue` or `low-hanging-fruit`).
 - **Supportive Community**: The repository should have a supportive community.
@@ -24,7 +24,7 @@ _Please note that the list in this repository is intended for more substantial p
 ### 1. **Edit the `data.json` File Directly on GitHub**
 The easiest way to contribute is by editing the `data.json` file directly in your browser. Here's how:
 
-1. Go to the [`data.json` file](https://github.com/MunGell/awesome-for-beginners/blob/main/data.json) in the repository.
+1. Go to the [`data.json` file](https://github.com/cjkayfish4/awesome-for-beginners/blob/main/data.json) in the repository.
 2. Click the **"Edit"** button (pencil icon) in the top right corner.
 3. Make your changes directly in the browser:
    - Copy an existing entry in the file.
@@ -32,9 +32,9 @@ The easiest way to contribute is by editing the `data.json` file directly in you
    - Ensure to check the following:
        - **Direct Links**: Links must point directly to the repository. No tracking links are allowed. This list is not for advertising purposes.
        - **Spelling and Grammar**: Proofread your contribution for spelling and grammar errors.
-       - **Trailing Whitespace**: Ensure to avoiding adding any trailing whitespace (at the end of lines).
+       - **Trailing Whitespace**: Avoid adding trailing whitespace at the end of lines.
        - **Single addition**: Submit one pull request per repository suggestion.
-       - **New  Technologies**: New technologies are welcomed, all you need to do is add them and a new heading will be generated for them.
+       - **New Technologies**: New technologies are welcome; add them to `data.json` and a new heading will be generated automatically.
 4. Describe your changes concisely in the commit message.
 5. Click **"Propose changes"** to create a new branch and open a Pull Request (PR).
 ---
