@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cjkayfish4/awesome-for-beginners/schema/data.schema.json",
+  "title": "Awesome for beginners data file",
+  "type": "object",
+  "required": ["version", "sponsors", "technologies", "repositories"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Schema version for tooling and migrations."
+    },
+    "sponsors": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sponsor" }
+    },
+    "technologies": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      }
+    },
+    "repositories": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/repository" }
+    }
+  },
+  "$defs": {
+    "sponsor": {
+      "type": "object",
+      "required": ["name", "image", "link"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "image": { "type": "string", "format": "uri" },
+        "link": { "type": "string", "format": "uri" }
+      }
+    },
+    "repository": {
+      "type": "object",
+      "required": ["name", "link", "technologies", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "link": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "label": { "type": "string", "minLength": 1 },
+        "technologies": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "description": { "type": "string", "minLength": 10 }
+      }
+    }
+  }
+}

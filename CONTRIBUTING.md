@@ -11,6 +11,27 @@ _Please note that the list in this repository is intended for more substantial p
 ## Initial Checks
 
 - **Search for Duplicates**: Check the current list and previous pull requests to avoid submitting duplicates.
+- **Validate `data.json`**: From the repository root, run:
+
+  ```bash
+  pip install -r .github/scripts/requirements.txt
+  PYTHONPATH=.github/scripts python3 .github/scripts/validate_data.py
+  ```
+
+  Pull requests that touch `data.json` or the build scripts must pass this check (see the **Validate data.json** workflow).
+
+## Data file schema
+
+Entries are validated against [`schema/data.schema.json`](schema/data.schema.json). Required top-level fields:
+
+| Field | Purpose |
+| --- | --- |
+| `version` | Schema version (currently `1`) |
+| `sponsors` | Sponsor cards rendered at the bottom of the README |
+| `technologies` | Map of display name → anchor slug |
+| `repositories` | List of projects shown in the README |
+
+Each repository entry needs `name`, `link`, `label`, `technologies`, and `description`. Links must be direct `https://github.com/owner/repo` URLs.
 
 ## Repository Requirements
 
