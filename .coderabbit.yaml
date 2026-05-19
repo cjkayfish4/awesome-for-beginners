@@ -1,0 +1,23 @@
+# CodeRabbit review hints for this repository
+language: en-US
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: true
+  path_instructions:
+    - path: "schema/**"
+      instructions: |
+        Treat schema changes as contract changes. Flag anything that would break
+        existing data.json entries or contributor workflows.
+    - path: ".github/scripts/**"
+      instructions: |
+        Focus on Python packaging (PYTHONPATH), error handling, and whether
+        validate/render pipelines stay in sync.
+    - path: "data.json"
+      instructions: |
+        Verify new repository entries meet CONTRIBUTING.md requirements and pass
+        schema validation. Watch for duplicate links and tracking URLs.
