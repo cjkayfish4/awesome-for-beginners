@@ -1,13 +1,22 @@
 """Shared helpers for validating and rendering list data."""
 
-from afb.io import load_data
 from afb.categories import build_category_groups
-from afb.validate import validate_data
+from afb.exceptions import AfbError, SchemaLoadError, ValidationFailed
+from afb.io import load_data
 from afb.render import render_readme
+from afb.stats import build_repository_stats
+from afb.validate import ValidationResult, ensure_valid, validate_data, validate_data_detailed
 
 __all__ = [
-    "load_data",
+    "AfbError",
+    "SchemaLoadError",
+    "ValidationFailed",
+    "ValidationResult",
     "build_category_groups",
-    "validate_data",
+    "build_repository_stats",
+    "ensure_valid",
+    "load_data",
     "render_readme",
+    "validate_data",
+    "validate_data_detailed",
 ]

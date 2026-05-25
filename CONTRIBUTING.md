@@ -18,7 +18,17 @@ _Please note that the list in this repository is intended for more substantial p
   PYTHONPATH=.github/scripts python3 .github/scripts/validate_data.py
   ```
 
-  Pull requests that touch `data.json` or the build scripts must pass this check (see the **Validate data.json** workflow).
+  Pull requests that touch `data.json` or the build scripts must pass this check (see the **Validate data.json** and **Test AFB package** workflows).
+
+  Shortcut using the Makefile:
+
+  ```bash
+  make install
+  make check   # validate + render dry-run
+  make test    # pytest suite
+  ```
+
+  See [`docs/validation-rules.md`](docs/validation-rules.md) and [`docs/architecture.md`](docs/architecture.md) for the full pipeline.
 
 ## Data file schema
 
@@ -31,7 +41,7 @@ Entries are validated against [`schema/data.schema.json`](schema/data.schema.jso
 | `technologies` | Map of display name → anchor slug |
 | `repositories` | List of projects shown in the README |
 
-Each repository entry needs `name`, `link`, `label`, `technologies`, and `description`. Links must be direct `https://github.com/owner/repo` URLs.
+Each repository entry needs `name`, `link`, `technologies`, and `description`. The `label` field is recommended (rendered as `n/a` when omitted). Prefer direct repository URLs without tracking query parameters.
 
 ## Repository Requirements
 
