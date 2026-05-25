@@ -1,0 +1,29 @@
+name: Test AFB package
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'data.json'
+      - 'schema/**'
+      - 'docs/**'
+      - '.github/scripts/**'
+      - '.github/actions/**'
+      - 'Makefile'
+      - 'scripts/**'
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup AFB tooling
+        uses: ./.github/actions/setup-afb
+
+      - name: Run pytest
+        env:
+          PYTHONPATH: .github/scripts
+        run: pytest .github/scripts
+        continue-on-error: false

@@ -11,6 +11,37 @@ _Please note that the list in this repository is intended for more substantial p
 ## Initial Checks
 
 - **Search for Duplicates**: Check the current list and previous pull requests to avoid submitting duplicates.
+- **Validate `data.json`**: From the repository root, run:
+
+  ```bash
+  pip install -r .github/scripts/requirements.txt
+  PYTHONPATH=.github/scripts python3 .github/scripts/validate_data.py
+  ```
+
+  Pull requests that touch `data.json` or the build scripts must pass this check (see the **Validate data.json** and **Test AFB package** workflows).
+
+  Shortcut using the Makefile:
+
+  ```bash
+  make install
+  make check   # validate + render dry-run
+  make test    # pytest suite
+  ```
+
+  See [`docs/validation-rules.md`](docs/validation-rules.md) and [`docs/architecture.md`](docs/architecture.md) for the full pipeline.
+
+## Data file schema
+
+Entries are validated against [`schema/data.schema.json`](schema/data.schema.json). Required top-level fields:
+
+| Field | Purpose |
+| --- | --- |
+| `version` | Schema version (currently `1`) |
+| `sponsors` | Sponsor cards rendered at the bottom of the README |
+| `technologies` | Map of display name → anchor slug |
+| `repositories` | List of projects shown in the README |
+
+Each repository entry needs `name`, `link`, `technologies`, and `description`. The `label` field is recommended (rendered as `n/a` when omitted). Prefer direct repository URLs without tracking query parameters.
 
 ## Repository Requirements
 
