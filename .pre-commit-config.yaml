@@ -1,0 +1,16 @@
+repos:
+  - repo: local
+    hooks:
+      - id: validate-data-json
+        name: Validate data.json
+        entry: bash -c 'PYTHONPATH=.github/scripts python3 .github/scripts/validate_data.py'
+        language: system
+        files: ^(data\.json|schema/|\.github/scripts/)
+        pass_filenames: false
+
+      - id: pytest-afb
+        name: Run AFB unit tests
+        entry: bash -c 'PYTHONPATH=.github/scripts pytest .github/scripts -q'
+        language: system
+        files: ^\.github/scripts/
+        pass_filenames: false

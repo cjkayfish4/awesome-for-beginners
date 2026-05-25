@@ -5,19 +5,22 @@ from __future__ import annotations
 
 import sys
 
-from afb.validate import validate_data
+from afb.validate import validate_data_detailed
 
 
 def main() -> int:
-    errors = validate_data()
-    if not errors:
-        print("data.json is valid.")
-        return 0
+    result = validate_data_detailed()
+    for warning in result.warnings:
+        print(f"warning: {warning}", file=sys.stderr)
 
-    print("data.json validation failed:", file=sys.stderr)
-    for error in errors:
-        print(f"  - {error}", file=sys.stderr)
-    return 1
+    if result.errors:
+        print("data.json validation failed:", file=sys.stderr)
+        for error in result.errors:
+            print(f"  - {error}", file=sys.stderr)
+        return 1
+
+    print("data.json is valid.")
+    return 0
 
 
 if __name__ == "__main__":

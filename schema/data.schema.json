@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/cjkayfish4/awesome-for-beginners/schema/data.schema.json",
   "title": "Awesome for beginners data file",
+  "description": "Canonical dataset used to generate README.md and power validation tooling.",
   "type": "object",
   "required": ["version", "sponsors", "technologies", "repositories"],
   "additionalProperties": false,
@@ -9,7 +10,7 @@
     "version": {
       "type": "integer",
       "minimum": 1,
-      "description": "Schema version for tooling and migrations."
+      "description": "Schema version for tooling and migrations. See schema/CHANGELOG.md."
     },
     "sponsors": {
       "type": "array",

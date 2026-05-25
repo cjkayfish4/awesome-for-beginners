@@ -2093,6 +2093,25 @@
                 "Python"
             ],
             "description": "A simple framework that automates ML/DL workflows by providing prebuilt trainers, templates, logging, configuration management, and much more."
+        },
+        {
+            "name": "Biome",
+            "link": "https://github.com/biomejs/biome",
+            "label": "good first issue",
+            "technologies": [
+                "JavaScript",
+                "TypeScript"
+            ],
+            "description": "Toolchain for web projects: fast formatter and linter for JavaScript, TypeScript, and other languages."
+        },
+        {
+            "name": "Tokio",
+            "link": "https://github.com/tokio-rs/tokio",
+            "label": "good first issue",
+            "technologies": [
+                "Rust"
+            ],
+            "description": "An asynchronous runtime for the Rust programming language, widely used for network services and concurrent applications."
         }
     ]
 }
