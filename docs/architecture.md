@@ -42,3 +42,21 @@ flowchart TD
 
 Pull requests should **not** commit `README.md` directly. The invalid-PR workflow
 closes changes that edit the generated README without going through `data.json`.
+
+## Testing Change Stack Overview
+
+This pull request is structured for CodeRabbit Change Stack review. To test the
+Overview surface:
+
+1. Wait for the CodeRabbit walkthrough comment on the PR.
+2. Click **Review Change Stack →** in that comment.
+3. In the left rail, select **Overview** (or append `/overview` to the Change
+   Stack URL).
+4. Verify the Overview panel shows:
+   - Merge status icon and subtitle
+   - PR description and walkthrough summary
+   - Blockers or required actions, if any
+5. Step through cohorts and layers with **J** / **K**.
+
+Each new push to the branch creates a fresh Change Stack snapshot. Use the
+snapshot dropdown in the header to compare what changed since your last review.
