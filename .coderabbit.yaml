@@ -1,0 +1,40 @@
+# CodeRabbit review hints for this repository
+language: en-US
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: true
+  path_instructions:
+    - path: "schema/**"
+      instructions: |
+        Treat schema changes as contract changes. Flag anything that would break
+        existing data.json entries or contributor workflows. Cross-check
+        schema/CHANGELOG.md when version bumps are proposed.
+    - path: ".github/scripts/afb/**"
+      instructions: |
+        This is the core library layer. Review module boundaries, whether
+        validate/render/stats stay consistent, and PYTHONPATH assumptions.
+        Prefer actionable comments on error messages and edge cases.
+    - path: ".github/scripts/tests/**"
+      instructions: |
+        Ensure tests cover failure paths (duplicate links, missing labels) and
+        do not rely on network access.
+    - path: ".github/workflows/**"
+      instructions: |
+        Verify workflow path filters, composite action usage, and that PR
+        workflows never commit README.md directly.
+    - path: "docs/**"
+      instructions: |
+        Check that architecture docs match the actual module layout and CI
+        workflow names.
+    - path: "data.json"
+      instructions: |
+        Verify new repository entries meet CONTRIBUTING.md requirements and pass
+        schema validation. Watch for duplicate links and tracking URLs.
+    - path: "Makefile"
+      instructions: |
+        Ensure targets stay aligned with CI entrypoints (validate, test, check).

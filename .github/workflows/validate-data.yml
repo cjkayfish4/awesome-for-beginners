@@ -1,0 +1,46 @@
+name: Validate data.json
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'data.json'
+      - 'schema/**'
+      - 'docs/**'
+      - 'Makefile'
+      - 'scripts/**'
+      - '.github/scripts/**'
+      - '.github/actions/**'
+      - '.github/README-template.j2'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup AFB tooling
+        uses: ./.github/actions/setup-afb
+
+      - name: Validate data.json
+        env:
+          PYTHONPATH: .github/scripts
+        run: python3 .github/scripts/validate_data.py
+
+      - name: Verify README render (without modifying tracked file)
+        env:
+          PYTHONPATH: .github/scripts
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from afb.io import load_data
+          from afb.render import render_readme
+
+          preview = Path("/tmp/README.preview.md")
+          render_readme(load_data(), preview)
+          current = Path("README.md").read_text(encoding="utf-8")
+          generated = preview.read_text(encoding="utf-8")
+          if current != generated:
+              print("README.md will be updated after merge (template or data changed).")
+          PY
